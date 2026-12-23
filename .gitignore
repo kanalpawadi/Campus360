@@ -1,0 +1,7 @@
+# Firmware secrets
+firmware/**/config.h
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
