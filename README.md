@@ -1,5 +1,7 @@
 # Campus 360
 
+**Live app: [campus360-swart.vercel.app](https://campus360-swart.vercel.app)**
+
 Class Representatives report classroom and lab issues from a web app. An ESP32 device on the
 Principal's desk blinks, beeps and shows the issue on an LCD. The Principal presses **ACK**, and the CR
 sees the status change live: **Sent → Seen → In progress → Resolved**.
@@ -56,11 +58,11 @@ Open http://localhost:3360, sign in as the admin, then on **Admin**:
 1. Push this repository to GitHub.
 2. In Vercel: **Add New → Project**, import the repo, set **Root Directory = `web`**.
 3. Add the environment variables from `web/.env.example` (Settings → Environment Variables), then deploy.
-4. Your app is at `https://<project>.vercel.app`. On a phone, use *Add to Home Screen* to install it like an app.
+4. Your app is at `https://<project>.vercel.app` (this project: [campus360-swart.vercel.app](https://campus360-swart.vercel.app)). On a phone, use *Add to Home Screen* to install it like an app.
 
 ## 4. MQTT for instant alerts (optional, recommended)
 
-Without MQTT the device polls every 5 seconds, which already works. MQTT makes alerts arrive in about 1 second.
+Without MQTT the device polls every 10 seconds, which already works. MQTT makes alerts arrive in about 1 second.
 
 1. Create a free **Serverless** cluster at [console.hivemq.cloud](https://console.hivemq.cloud).
 2. **Access Management**: create two credentials, `campus360-web` and `campus360-device`.
@@ -121,10 +123,13 @@ Without MQTT the device polls every 5 seconds, which already works. MQTT makes a
 LCD layout:
 ```
 [1/3] TY-CSE-A    !!
-ELECTRICAL        4m
-@Lab 2
-Fan switch is spar...   (scrolls)
+ELECTRICAL
+@Lab 2 4m ago
+Fan switch is
 ```
+
+Long descriptions are shown one full screen at a time, in whole words. Each screen stays for `PAGE_MS`
+(5 seconds by default). For a 16x2 LCD, set `LCD_COLS 16` and `LCD_ROWS 2` in `config.h`.
 
 ## Roles
 

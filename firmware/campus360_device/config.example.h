@@ -35,6 +35,6 @@
 #define PIN_BTN_NEXT    33     // button to GND (internal pull-up used)
 
 // ---------- Timing ----------
-#define POLL_FAST_MS    5000   // polling interval when MQTT is off / disconnected
+#define POLL_FAST_MS    10000  // polling interval when MQTT is off / disconnected
 #define POLL_SLOW_MS    30000  // heartbeat interval when MQTT is connected
 #define PAGE_MS         5000   // how long each screen of text stays before the next one
